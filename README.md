@@ -7,7 +7,8 @@ This repository holds Team MVC's work for Software Engineering 1: topic proposal
 ## Team
 
 | Member | Role |
-| Vince Rico | Project manager, Developer|
+| --- | --- |
+| Vince Rico | Project manager, Developer |
 | Christopher Urbina | Lead Developer |
 | Josiah Makie Arejola | Developer, Design |
 
@@ -31,5 +32,6 @@ This repository holds Team MVC's work for Software Engineering 1: topic proposal
 
 Our proposals are in [`docs/Topic Proposal`](docs/Topic%20Proposal):
 
-- [Dengue Prediction Proposal SFE1](docs/Topic%20Proposal/Dengue%20Prediction%20Proposal%20SFE1.txt)
-- [Laptop Price Estimator (2nd Hand)](docs/Topic%20Proposal/Laptop%20Price%20Estimator%20%282nd%20Hand%29.txt)
+- [Dengue Prediction Proposal SFE1](docs/Topic%20Proposal/Dengue%20Prediction%20Proposal%20SFE1.md)
+- [Laptop Price Estimator (2nd Hand)](docs/Topic%20Proposal/Laptop%20Price%20Estimator%20%282nd%20Hand%29.md)
+- [Physique Check](docs/Topic%20Proposal/physique%20check.md)
