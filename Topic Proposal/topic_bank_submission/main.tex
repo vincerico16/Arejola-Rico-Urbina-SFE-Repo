@@ -1,0 +1,244 @@
+% =============================================================================
+%  CCSFEN1L Software Engineering | Topic Bank Submission (3 thesis ideas)
+%  2nd Term, A.Y. 2026-2027                                     A4 paper
+%  Team MVC | BSCS241A
+%
+%  This file uses no packages: it compiles with plain LaTeX on any
+%  installation (pdfLaTeX, XeLaTeX, or LuaLaTeX; Overleaf's default works).
+%  Compile twice so the page count in the footer is correct.
+% =============================================================================
+\documentclass[a4paper,11pt]{article}
+\usepackage{graphicx} % needed only for the signature images
+
+% ---------------------------------------------------------------- A4 page layout
+% 210 mm x 297 mm, 25 mm side margins, 20 mm top margin
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\ifdefined\pdfpagewidth \pdfpagewidth=\paperwidth \pdfpageheight=\paperheight \fi
+\ifdefined\pagewidth \pagewidth=\paperwidth \pageheight=\paperheight \fi
+\setlength{\hoffset}{0pt}
+\setlength{\voffset}{0pt}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{\dimexpr 25mm - 1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 20mm - 1in\relax}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textheight}{245mm}
+\setlength{\footskip}{12mm}
+
+% ---------------------------------------------------------------- font
+% \renewcommand{\familydefault}{\sfdefault}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{6pt}
+\setlength{\fboxrule}{0.5pt}
+\renewcommand{\arraystretch}{1.35}
+
+% ---------------------------------------------------------------- helpers
+\newcommand{\hint}[1]{\textit{#1}}
+% Check boxes: \yes is ticked, \no is empty
+\newcommand{\tickbox}[1]{{\setlength{\unitlength}{1pt}\raisebox{-0.5pt}{\begin{picture}(8,8)\put(0,0){\framebox(8,8){}}#1\end{picture}}}}
+\newcommand{\no}{\tickbox{}}
+\newcommand{\yes}{\tickbox{\put(0,0.3){\makebox(8,8){\footnotesize$\times$}}}}
+% Small heading inside boxes and tables
+\newcommand{\caps}[1]{\textbf{\footnotesize\MakeUppercase{#1}}}
+% A full-width box
+\newcommand{\fullbox}[1]{\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \setlength{\parskip}{3pt}#1}}}
+% One answer field: a label and a framed box
+\newcommand{\field}[2]{\par\vspace{5pt}\fullbox{\caps{#1}\par\vspace{1pt}#2}\par}
+% A line to write or sign on
+\newcommand{\writeline}[1]{\rule[-0.4ex]{#1}{0.4pt}}
+
+% ---------------------------------------------------------------- topic environment
+% \begin{topic}{rank}{working title}{source lab}{paradigm}{interest 1-5}{feasibility 1-5}
+\makeatletter
+\newenvironment{topic}[6]{%
+  \expandafter\gdef\csname tb@title@#1\endcsname{#2}%
+  \expandafter\gdef\csname tb@lab@#1\endcsname{#3}%
+  \expandafter\gdef\csname tb@int@#1\endcsname{#5}%
+  \expandafter\gdef\csname tb@fea@#1\endcsname{#6}%
+  \clearpage
+  \noindent\rule{\linewidth}{1.2pt}\par\vspace{2pt}
+  \noindent\caps{Topic #1 \textbar\ #3 \textbar\ #4}\hfill\fbox{\textbf{Rank #1}}\par\vspace{4pt}
+  {\Large\bfseries #2\par}\vspace{6pt}
+  Team interest: \textbf{#5}/5\quad\textbar\quad Feasibility: \textbf{#6}/5\par\vspace{2pt}
+  \noindent\rule{\linewidth}{0.4pt}\par
+}{\par}
+\newcommand{\topicfield}[2]{\csname tb@#1@#2\endcsname}
+
+% ---------------------------------------------------------------- footer with "Page X of Y"
+\def\ps@topicbank{%
+  \let\@oddhead\@empty \let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize CCSFEN1L Software Engineering \textbar\ Topic Bank Submission
+    \textbar\ \TeamName\hfil Page \thepage\ of \pageref{tb@lastpage}}%
+  \let\@evenfoot\@oddfoot}
+\AtEndDocument{\label{tb@lastpage}}
+\makeatother
+\pagestyle{topicbank}
+
+% =============================================================================
+%  PART A | TEAM DETAILS
+% =============================================================================
+\newcommand{\TeamName}{Team MVC}
+\newcommand{\Section}{BSCS241A}
+\newcommand{\Repository}{https://github.com/vincerico16/Arejola-Rico-Urbina-SFE-Repo}
+\newcommand{\DateSubmitted}{December 19, 2026}
+% Members (three): Last Name, First Name, and role
+\newcommand{\MemberOne}{Arejola, Josiah Makie P.}  \newcommand{\RoleOne}{Design and Developer}
+\newcommand{\MemberTwo}{Rico, Vince L.}            \newcommand{\RoleTwo}{Project Manager and Developer}
+\newcommand{\MemberThree}{Urbina, Christopher R.}  \newcommand{\RoleThree}{Lead Developer}
+
+\begin{document}
+\thispagestyle{topicbank}
+
+% ---------------------------------------------------------------- title block
+\noindent\rule{\linewidth}{1.2pt}\par\vspace{4pt}
+\caps{CCSFEN1L Software Engineering \textbar\ 2nd Term, A.Y. 2026-2027}\par\vspace{6pt}
+{\LARGE\bfseries Topic Bank Submission\par}\vspace{4pt}
+{\large Three thesis ideas, ranked\par}\vspace{6pt}
+\noindent\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+
+% ---------------------------------------------------------------- team details
+\noindent\begin{tabular}{@{}p{33mm}p{122mm}@{}}
+  \textbf{Team name}      & \TeamName \\
+  \textbf{Section}        & \Section \\
+  \textbf{Repository}     & \texttt{\Repository} \\
+  \textbf{Date submitted} & \DateSubmitted \\
+\end{tabular}
+
+\vspace{8pt}
+\noindent\begin{tabular}{@{}p{93mm}p{62mm}@{}}
+  \hline
+  \caps{Member} & \caps{Role} \\ \hline
+  \MemberOne   & \RoleOne \\
+  \MemberTwo   & \RoleTwo \\
+  \MemberThree & \RoleThree \\ \hline
+\end{tabular}
+
+\vspace{12pt}
+\fullbox{\caps{Instructions}\par\small
+  \begin{enumerate}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item Choose your team's \textbf{three strongest ideas} from \texttt{TOPIC\_BANK.md} and rank them; Rank 1 is the topic you most want to propose.
+    \item Fill in every field for each topic, one page per topic. Write in plain, specific sentences, and replace all hint text in italics.
+    \item Cite at least \textbf{two sources} per topic in IEEE style for the closest existing work.
+    \item Score each topic from 1 to 5 for \textbf{team interest} and \textbf{feasibility} (data access, compute, and skills within one term).
+    \item Every member reviews the final version before submission (page \pageref{sec:signoff}).
+    \item Grading: 50 points for this submission and 50 points from the peer evaluation (see the rubric).
+  \end{enumerate}}
+
+% =============================================================================
+%  PART B | THE THREE TOPICS (best idea first)
+% =============================================================================
+% ------------------------------------------------------------------ TOPIC 1
+\begin{topic}{1}{Forecasting Monthly Dengue Cases in NCR Using Case Records and Weather Data}{Lab 02}{Classical machine learning}{5}{4}
+\small
+
+\field{Idea (one sentence)}{We will compare prediction methods, including a last-month baseline, for forecasting monthly dengue cases in NCR for local health offices, measured by forecast error against actual counts.}
+
+\field{Problem it addresses}{Local health offices rely mostly on past case reports, so next month's cases are hard to anticipate, and dengue typically rises in the rainy season~[1]. Philippine forecasts use weekly data~[1], [2], and Metro Manila was excluded from the provinces modeled in~[2]. We found no monthly NCR forecast tested against a simple baseline.}
+
+\field{Closest existing work}{Study~[1] compared four methods on weekly Metro Manila data; Random Forest with lagged weather was best. Study~[2] predicted high or low weekly incidence by province. Ours forecasts monthly NCR cases against a last-month baseline.
+  \begin{enumerate}\footnotesize\setlength{\itemsep}{0pt}
+    \item[{[1]}] T. M. Carvajal \textit{et al.}, ``Machine learning methods reveal the temporal pattern of dengue incidence using meteorological factors in metropolitan Manila, Philippines,'' \textit{BMC Infect. Dis.}, vol. 18, Art. no. 183, 2018, doi: 10.1186/s12879-018-3066-0.
+    \item[{[2]}] A. L. Buczak \textit{et al.}, ``Prediction of high incidence of dengue in the Philippines,'' \textit{PLoS Negl. Trop. Dis.}, vol. 8, no. 4, Art. no. e2771, Apr. 2014, doi: 10.1371/journal.pntd.0002771.
+  \end{enumerate}}
+
+\field{Data needed}{Free Kaggle datasets: ``Philippines Dengue Cases 2016-2020'' (monthly cases and deaths, includes NCR) and ``Philippine Major Cities Weather Data,'' plus other local weather sources if needed.}
+
+\field{Compute needed}{\no~Google Colab \quad \yes~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)\par
+  Small monthly records, so a laptop is enough.}
+
+\field{Biggest risk}{About 60 monthly points for NCR may be too few for any method to beat the baseline, and unreported cases leave gaps in the data.}
+
+\field{Explanation of our work}{In Lab 02 we built a leakage-safe pipeline on the UCI student dropout dataset (4,424 students), comparing logistic regression and random forest on a 60/20/20 split. The random forest won (validation macro F1 0.726 vs 0.713; test 0.704). We reuse this workflow for dengue with a time-ordered split. Rico set up the environment and did Tasks 1--4; Arejola did Tasks 5--6, the reflection, and REPORT.md. Rico suggested this topic and found its data sources.}
+\end{topic}
+
+% ------------------------------------------------------------------ TOPIC 2
+\begin{topic}{2}{Estimating Fair Prices of Second-Hand Laptops in the Philippines}{Lab 02}{Classical machine learning}{4}{4}
+\small
+
+\field{Idea (one sentence)}{We will compare prediction methods, including a same-share-for-all baseline, that estimate the share of its original price a used laptop retains and label asking prices as underpriced, fair, or overpriced for Filipino online buyers and sellers, measured by agreement with actual listings.}
+
+\field{Problem it addresses}{Many Filipinos buy and sell second-hand laptops online, but value falls with age, condition, and specifications, so a fair price is hard to judge. Sellers often guess or copy listings, so buyers may overpay and sellers underprice. Existing work predicts new-laptop prices~[2] or prices remanufactured laptops for UK businesses~[1]; we found none using Philippine consumer listings.}
+
+\field{Closest existing work}{Study~[1] priced remanufactured laptops with depreciation factors for age and condition; refurbished laptops sold at about 46\% of the new price in a 53-laptop subset, and its data are not public. Study~[2] predicted price from specifications on Kaggle data, without age or condition. Ours predicts the share of original price retained on Philippine listings.
+  \begin{enumerate}\footnotesize\setlength{\itemsep}{0pt}
+    \item[{[1]}] G. B. Turkolmez, Z. El Hathat, N. Subramanian, S. Kuppusamy, and V. R. Sreedharan, ``Machine learning algorithms for pricing end-of-life remanufactured laptops,'' \textit{Inf. Syst. Front.}, 2024, doi: 10.1007/s10796-024-10515-9.
+    \item[{[2]}] S. Guo and J. He, ``Analysis of laptop price influencing factors and price prediction,'' in \textit{Proc. 1st Int. Conf. Data Sci. Eng. (ICDSE)}, 2024, pp. 470--475, doi: 10.5220/0012822300004547.
+  \end{enumerate}}
+
+\field{Data needed}{Free Kaggle laptop price datasets, plus a goal of 50 to 100 Philippine second-hand listings collected by hand from Carousell and Revibe (original price, asking price, age, condition, brand, specifications), without seller names or contact details.}
+
+\field{Compute needed}{\no~Google Colab \quad \yes~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)\par
+  Small tabular data, so a laptop is enough.}
+
+\field{Biggest risk}{Asking prices are not final sale prices, and our small Philippine sample will be noisy, so the Kaggle data may not match local prices.}
+
+\field{Explanation of our work}{This topic reuses the Lab 02 pipeline described under Topic 1: split first, preprocessing inside pipelines, and a simple baseline compared against tuned models. Here the target is a number, so we would measure error instead of macro F1. Urbina suggested this topic and created the whole concept. Lab 02 was done by Rico (setup, Tasks 1--4) and Arejola (Tasks 5--6, reflection, REPORT.md).}
+\end{topic}
+
+% ------------------------------------------------------------------ TOPIC 3
+\begin{topic}{3}{Camera-Based Physique Analysis and Muscle Group Workout Recommendation}{Lab 03}{Deep learning and computer vision}{4}{2}
+\small
+
+\field{Idea (one sentence)}{We will build and evaluate a smartphone-camera prototype that detects body landmarks in front and side poses, ranks the training priority of six muscle groups, and recommends exercises for gym-goers, measured by agreement with fitness-expert assessments.}
+
+\field{Problem it addresses}{Fitness apps give the same advice to everyone and do not check a user's own proportions, so gym-goers without a trainer cannot tell which muscle groups to prioritize. Existing pose-based tools track movement and exercise form~[1], [2], not body proportions.}
+
+\field{Closest existing work}{Study~[1] is a lightweight network giving 33 body keypoints at over 30 frames per second on a phone, a candidate for our landmark step. Study~[2] detects exercise pose and gives form feedback. Both analyze movement; ours analyzes static proportions to rank muscle groups.
+  \begin{enumerate}\footnotesize\setlength{\itemsep}{0pt}
+    \item[{[1]}] V. Bazarevsky, I. Grishchenko, K. Raveendran, T. Zhu, F. Zhang, and M. Grundmann, ``BlazePose: On-device real-time body pose tracking,'' 2020, arXiv:2006.10204.
+    \item[{[2]}] S. Chen and R. R. Yang, ``Pose Trainer: Correcting exercise posture using pose estimation,'' 2020, arXiv:2006.11718.
+  \end{enumerate}}
+
+\field{Data needed}{About 100 front and side pose photos from consenting volunteers, kept small because of the term's time limit, with faces anonymized, plus fitness-expert ratings as labels. A pretrained landmark model and a predefined exercise database.}
+
+\field{Compute needed}{\yes~Google Colab \quad \no~Laptop \quad \no~Simulator \quad \yes~Device (phone, microcontroller, sensor)\par
+  Colab GPU for fine-tuning; a smartphone for the real-time demo.}
+
+\field{Biggest risk}{Getting reliable expert labels and enough volunteers: experts may rate the same body differently, and lighting, clothing, and camera angle may change results.}
+
+\field{Explanation of our work}{In Lab 03 we fine-tuned a pretrained ResNet-18 on a three-class CIFAR-10 subset (900 training, 300 validation images) and trained the same network from scratch. Transfer learning reached 0.887 validation accuracy and macro F1, against 0.547 and 0.553 from scratch, in similar time. This showed a pretrained model can work with small data, like our planned 100 photos. Urbina did Tasks 1--5 in Colab; Rico finalized the topic bank and repository; Arejola suggested this topic and wrote its proposal.}
+\end{topic}
+
+% =============================================================================
+%  PART C | SUMMARY AND SIGN-OFF (the table fills itself from Part B)
+% =============================================================================
+\clearpage
+{\Large\bfseries Ranking Summary\par}\vspace{8pt}
+\noindent\begin{tabular}{@{}c p{58mm} l c c c@{}}
+  \hline
+  \caps{Rank} & \caps{Working title} & \caps{From} & \caps{Interest} & \caps{Feasibility} & \caps{Total} \\ \hline
+  1 & \topicfield{title}{1} & \topicfield{lab}{1} & \topicfield{int}{1} & \topicfield{fea}{1} & \the\numexpr\topicfield{int}{1}+\topicfield{fea}{1}\relax \\
+  2 & \topicfield{title}{2} & \topicfield{lab}{2} & \topicfield{int}{2} & \topicfield{fea}{2} & \the\numexpr\topicfield{int}{2}+\topicfield{fea}{2}\relax \\
+  3 & \topicfield{title}{3} & \topicfield{lab}{3} & \topicfield{int}{3} & \topicfield{fea}{3} & \the\numexpr\topicfield{int}{3}+\topicfield{fea}{3}\relax \\
+  \hline
+\end{tabular}
+
+\vspace{10pt}
+\field{Why Rank 1 is our first choice}{Dengue remains a recurring public health problem in the Philippines, and changing weather patterns make its course harder to anticipate. Forecasting the next month's cases would allow local government units to prepare prevention measures and reduce cases. We also see the project as scalable: with more resources, it could pinpoint cases at the municipal level and extend to a national scale. Its main limitation is that not every person with dengue is able to go to a hospital and have the case recorded, so the official data may understate the actual cases. We would switch to Rank 2 if the NCR monthly records prove too sparse or incomplete, or cannot be matched to the weather data, for any method to beat the last-month baseline. The laptop pricing topic would then be the safer choice, because we collect and control its Philippine listings ourselves.}
+
+\vspace{8pt}
+{\large\bfseries Team Sign-off\par}\label{sec:signoff}\vspace{4pt}
+We confirm that every member has read this submission, that the ideas are our own, and that every source we used is cited.\par\vspace{10pt}
+{\renewcommand{\arraystretch}{1.8}%
+\noindent\begin{tabular}{@{}p{72mm}p{48mm}p{30mm}@{}}
+  \caps{Member} & \caps{Signature} & \caps{Date} \\ \hline
+  \MemberOne & \makebox[45mm][l]{\rlap{\hspace*{6mm}\raisebox{1mm}[0pt][0pt]{\includegraphics[height=7mm]{arejola_sign.png}}}\writeline{45mm}} & \makebox[28mm][l]{\rlap{\raisebox{0.8mm}[0pt][0pt]{\footnotesize December 19, 2026}}\writeline{28mm}} \\
+  \MemberTwo & \makebox[45mm][l]{\rlap{\hspace*{6mm}\raisebox{1mm}[0pt][0pt]{\includegraphics[height=7mm]{rico_sign.png}}}\writeline{45mm}} & \makebox[28mm][l]{\rlap{\raisebox{0.8mm}[0pt][0pt]{\footnotesize December 19, 2026}}\writeline{28mm}} \\
+  \MemberThree & \makebox[45mm][l]{\rlap{\hspace*{6mm}\raisebox{1mm}[0pt][0pt]{\includegraphics[height=7mm]{urbina_sign.png}}}\writeline{45mm}} & \makebox[28mm][l]{\rlap{\raisebox{0.8mm}[0pt][0pt]{\footnotesize December 19, 2026}}\writeline{28mm}} \\
+\end{tabular}}
+
+\vspace{10pt}
+\fullbox{\caps{For the instructor}\par\vspace{4pt}
+  Decision:\quad \no~Approved as ranked \quad \no~Approved, use Rank \writeline{8mm} \quad \no~Revise and resubmit\par\vspace{6pt}
+  Remarks:\par\vspace{8pt}
+  \writeline{\linewidth}\par\vspace{8pt}
+  \writeline{\linewidth}\par\vspace{8pt}
+  Signature \writeline{60mm}\hfill Date \writeline{35mm}}
+
+\end{document}
