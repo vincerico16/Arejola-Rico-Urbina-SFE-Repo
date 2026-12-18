@@ -16,9 +16,29 @@ This repository holds Team MVC's work for Software Engineering 1: topic proposal
 
 ```text
 .
-├── README.md
-└── docs/
-    └── Topic Proposal/    topic proposals
+C:.
+│   .gitignore
+│   README.md
+│   
+├───docs
+│   └───Topic Proposal
+│           dengue-prediction-proposal.md
+│           laptop-price-estimator-proposal.md
+│           physique check.md
+│           
+└───labs
+    ├───lab01
+    │       README.md
+    │       
+    ├───lab02
+    │       lab02.ipynb
+    │       REPORT.md
+    │       
+    └───lab03
+            lab03-1.ipynb
+            resnet18_finetuned.pt
+            TOPIC_BANK.md
+            
 ```
 
 ## How we work
