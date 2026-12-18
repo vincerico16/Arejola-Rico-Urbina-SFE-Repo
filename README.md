@@ -6,19 +6,40 @@ This repository holds Team MVC's work for Software Engineering 1: topic proposal
 
 ## Team
 
-| Member | Role |
-| --- | --- |
-| Vince Rico | Project manager, Developer |
-| Christopher Urbina | Lead Developer |
-| Josiah Makie Arejola | Developer, Design |
+| Member | Role | Branch |
+| --- | --- | --- |
+| Vince Rico | Project manager, Developer | `rico-dev` |
+| Christopher Urbina | Lead Developer | `urbina-dev` |
+| Josiah Makie Arejola | Developer, Design | `arejola-dev` |
 
 ## Repository layout
 
 ```text
 .
 ├── README.md
-└── docs/
-    └── Topic Proposal/    topic proposals
+├── .gitignore
+├── docs/
+│   └── README.md
+├── Topic Proposal/
+│   ├── dengue-prediction-proposal.md
+│   ├── laptop-price-estimator-proposal.md
+│   ├── physique check.md
+│   └── topic_bank_submission/
+│       ├── main.tex
+│       ├── topic_bank_submission.pdf
+│       ├── arejola_sign.png
+│       ├── rico_sign.png
+│       └── urbina_sign.png
+└── labs/
+    ├── lab01/
+    │   └── README.md
+    ├── lab02/
+    │   ├── lab02.ipynb
+    │   └── REPORT.md
+    └── lab03/
+        ├── lab03-1.ipynb
+        ├── resnet18_finetuned.pt
+        └── TOPIC_BANK.md
 ```
 
 ## How we work
@@ -30,8 +51,16 @@ This repository holds Team MVC's work for Software Engineering 1: topic proposal
 
 ## Topic proposals
 
-Our proposals are in [`docs/Topic Proposal`](docs/Topic%20Proposal):
+Our proposals are in [`Topic Proposal`](Topic%20Proposal):
 
-- [Dengue Prediction Proposal SFE1](docs/Topic%20Proposal/Dengue%20Prediction%20Proposal%20SFE1.md)
-- [Laptop Price Estimator (2nd Hand)](docs/Topic%20Proposal/Laptop%20Price%20Estimator%20%282nd%20Hand%29.md)
-- [Physique Check](docs/Topic%20Proposal/physique%20check.md)
+- [Dengue Prediction Proposal](Topic%20Proposal/dengue-prediction-proposal.md)
+- [Laptop Price Estimator (2nd Hand)](Topic%20Proposal/laptop-price-estimator-proposal.md)
+- [Physique Check](Topic%20Proposal/physique%20check.md)
+
+Topic bank submission (LaTeX source, signed PDF, and signatures): [`Topic Proposal/topic_bank_submission`](Topic%20Proposal/topic_bank_submission)
+
+## Labs
+
+- [Lab 01](labs/lab01/README.md)
+- [Lab 02](labs/lab02) (notebook and report)
+- [Lab 03](labs/lab03) (notebook, fine-tuned model, and topic bank)
